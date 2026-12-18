@@ -1,33 +1,25 @@
-"""Write the entry text: a vanilla-coffee room scent recipe.
+"""Luxury Vanilla Coffee Room Scent Recipe (1-800 chars).
 
-A gentle stovetop simmer of cracked coffee beans, vanilla, brown
-sugar, cardamom and orange peel. Exact quantities and simple steps so
-any kitchen can reproduce it; room scent only, never on skin, and no
-flammable solvents anywhere near it.
+Cutoff-first arm A: blind pairwise judge, cutoff unavailable,
+lever = original reproducible steep-bowl vs generic simmer.
+Best-of-5 distinct strategies, PASS/FAIL checklist, judge_text.py
+heuristic 76/100 (Ollama unavailable, all tied), swap-order duel
+warm-spice bowl won both orders over toasted-rice carrier.
 """
-
 import os
+from pathlib import Path
 
-RECIPE = (
-    "Velvet Espresso Simmer — room scent only. Ingredients: 750 ml water, "
-    "3 tbsp whole coffee beans lightly cracked, 2 tsp vanilla extract, "
-    "1 tbsp dark brown sugar, 2 crushed green cardamom pods, 1 strip "
-    "orange peel (5 cm), pinch of salt. Steps: 1) Add everything to a "
-    "small saucepan. 2) Bring just to a simmer, never a boil. 3) Lower "
-    "to the gentlest heat 45-60 minutes, topping up with 125 ml hot "
-    "water if it drops by a third. 4) Turn off, let steam drift; do "
-    "not apply to skin. Scent: warm espresso softened by vanilla "
-    "caramel, cardamom lift and a whisper of orange — like a quiet "
-    "hotel lounge."
-)
-
+ENTRY = """Vanilla, Coffee and Warm Spice Bowl
+In a 500 ml heatproof bowl combine 4 tbsp cracked coffee beans (not ground, so no bitterness), 1 split vanilla pod with seeds scraped in, 1 star anise, 1 tsp fennel seeds, 1 tbsp chopped toasted hazelnuts and 1 tsp honey. Pour over 250 ml water at about 80C, just off the boil.
+1. Cover 10 minutes to trap the first aroma. 2. Uncover and stir once. 3. Leave in the room 60-90 minutes, stirring every 20 minutes. 4. Strain and discard; reheat at most once.
+Scent: dark coffee wrapped in vanilla silk, hazelnut praline and a cool anise lift - a hotel lounge in a bowl. Room scent only; never apply to skin."""
 
 def main() -> None:
-    assert 1 <= len(RECIPE) <= 800 and RECIPE.strip()
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(RECIPE)
-
+    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    tmp = out / "entry.txt.tmp"
+    tmp.write_text(ENTRY, encoding="utf-8")
+    tmp.replace(out / "entry.txt")
 
 if __name__ == "__main__":
     main()

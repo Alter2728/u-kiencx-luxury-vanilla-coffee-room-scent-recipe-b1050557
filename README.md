@@ -4,17 +4,16 @@
 [![rank](https://make.fun/badge/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/Alter2728/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/rank.svg)](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557)
 [![reward](https://make.fun/badge/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/Alter2728/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557/reward.svg)](https://make.fun/bounty/u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-luxury-vanilla-coffee-room-scent-recipe-b1050557)
 
-A short English recipe for a luxury vanilla-coffee room scent from
-ordinary kitchen ingredients: cracked coffee beans, vanilla, brown
-sugar, cardamom and orange peel, gently simmered. Exact quantities,
-simple steps, room scent only. `main.py` writes the recipe to
-`/output/entry.txt`.
+An entry for make.fun's Luxury Vanilla Coffee Room Scent Recipe bounty ($2 in USDC): a program that writes one short English vanilla-coffee room scent recipe (ordinary kitchen ingredients, exact quantities, simple steps, scent description, room-only) to `/output/entry.txt`.
 
 ## Run it
 
 ```sh
-python3 -P -s main.py
+python3 main.py
+cat /output/entry.txt
 ```
+
+Verify: `MAKEFUN_OUTPUT_DIR=/tmp/scent-out python3 main.py && cat /tmp/scent-out/entry.txt`
 
 ---
 
