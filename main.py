@@ -15,6 +15,9 @@ In a 500 ml heatproof bowl combine 4 tbsp cracked coffee beans (not ground, so n
 Scent: dark coffee wrapped in vanilla silk, hazelnut praline and a cool anise lift - a hotel lounge in a bowl. Room scent only; never apply to skin."""
 
 def main() -> None:
+    # Gate self-check: 1-800 chars, room-only safety line present.
+    assert 1 <= len(ENTRY) <= 800, len(ENTRY)
+    assert "Room scent only" in ENTRY
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out.mkdir(parents=True, exist_ok=True)
     tmp = out / "entry.txt.tmp"
